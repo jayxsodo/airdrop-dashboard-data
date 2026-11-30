@@ -234,13 +234,33 @@
         var parsed = parseDeadline(d.at_cst);
         var ts = nextOccurrence(parsed, nowMs);
         if (ts == null) return;
-        if (ts <= nowMs + 48 * 3600 * 1000) {
+        // 窗口：过去 24 小时内（逾期未久）到未来 48 小时；更早的过期条目不再出现
+        if (ts <= nowMs + 48 * 3600 * 1000 && ts >= nowMs - 24 * 3600 * 1000) {
           items.push({ project: p, label: d.label, raw: d.at_cst, kind: d.kind, ts: ts, urgent: isUrgent(ts, nowMs) });
         }
       });
     });
     items.sort(function (a, b) { return a.ts - b.ts; });
     return items;
+  }
+
+  /* 今日待做按项目分组：左侧一个项目只占一行，多个提醒/任务点进去在右侧详情“关键时间节点”里看全。 */
+  function groupTodosByProject(items) {
+    var groups = [];
+    var byId = {};
+    items.forEach(function (it) {
+      var g = byId[it.project.id];
+      if (!g) {
+        g = { project: it.project, items: [], nearest: it.ts, urgent: false };
+        byId[it.project.id] = g;
+        groups.push(g);
+      }
+      g.items.push(it);
+      if (it.ts < g.nearest) g.nearest = it.ts;
+      if (it.urgent) g.urgent = true;
+    });
+    groups.sort(function (a, b) { return a.nearest - b.nearest; });
+    return groups;
   }
 
   function renderTodos() {
@@ -251,11 +271,15 @@
       el.innerHTML = '<div class="empty-note">未来 48 小时内没有待办</div>';
       return;
     }
-    el.innerHTML = items.map(function (it) {
-      return '<div class="today-item' + (it.urgent ? ' urgent' : '') + '" data-id="' + esc(it.project.id) + '">' +
-        '<div class="t-top"><span class="t-time num">' + esc(fmtTs(it.ts)) + '</span>' +
-        '<span class="t-proj">' + esc(it.project.name) + '</span></div>' +
-        '<div class="t-label">' + esc(it.label) + '</div>' +
+    var groups = groupTodosByProject(items);
+    el.innerHTML = groups.map(function (g) {
+      var first = g.items[0];
+      var extra = g.items.length > 1 ? ' · 另有 ' + (g.items.length - 1) + ' 项' : '';
+      return '<div class="today-item' + (g.urgent ? ' urgent' : '') + '" data-id="' + esc(g.project.id) + '">' +
+        '<div class="t-top"><span class="t-time num">' + esc(fmtTs(g.nearest)) + '</span>' +
+        '<span class="t-proj">' + esc(g.project.name) + '</span>' +
+        (g.items.length > 1 ? '<span class="t-count">' + g.items.length + ' 项</span>' : '') + '</div>' +
+        '<div class="t-label">' + esc(first.label) + esc(extra) + '</div>' +
         '</div>';
     }).join('');
     el.querySelectorAll('.today-item').forEach(function (node) {
