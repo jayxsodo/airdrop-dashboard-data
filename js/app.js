@@ -253,9 +253,9 @@
     }
     el.innerHTML = items.map(function (it) {
       return '<div class="today-item' + (it.urgent ? ' urgent' : '') + '" data-id="' + esc(it.project.id) + '">' +
-        '<span class="t-time num">' + esc(fmtTs(it.ts)) + '</span>' +
-        '<span class="t-label">' + esc(it.label) + '</span>' +
-        '<span class="t-proj">' + esc(it.project.name) + '</span>' +
+        '<div class="t-top"><span class="t-time num">' + esc(fmtTs(it.ts)) + '</span>' +
+        '<span class="t-proj">' + esc(it.project.name) + '</span></div>' +
+        '<div class="t-label">' + esc(it.label) + '</div>' +
         '</div>';
     }).join('');
     el.querySelectorAll('.today-item').forEach(function (node) {
@@ -370,11 +370,11 @@
     /* 1. 概览 */
     var overview =
       '<section class="card"><h2>概览</h2>' +
-      '<h1 style="margin:0 0 8px;font-size:20px">' + esc(p.name) + '</h1>' +
+      '<h1 class="detail-title">' + esc(p.name) + '</h1>' +
       '<div class="tag-row">' +
         '<span class="tag">' + esc(p.category) + '</span>' +
         '<span class="tag">' + esc(p.chain) + '</span>' +
-        '<span class="tag status-tag">' + esc(STATUS_LABEL[p.status] || p.status) + '</span>' +
+        '<span class="tag status-tag st-' + esc(p.status) + '">' + esc(STATUS_LABEL[p.status] || p.status) + '</span>' +
         '<span class="tag">优先级 ' + esc(p.priority) + '</span>' +
       '</div>' +
       '<dl class="kv">' +
@@ -435,7 +435,7 @@
 
     /* 6. 风险与提醒 */
     var risks = (p.risks || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
-    var riskCard = '<section class="card"><h2>风险与提醒</h2>' +
+    var riskCard = '<section class="card risk-card"><h2>风险与提醒</h2>' +
       (risks ? '<ul class="risk-list">' + risks + '</ul>' : '<div class="empty-note">暂无记录</div>') +
       '</section>';
 
