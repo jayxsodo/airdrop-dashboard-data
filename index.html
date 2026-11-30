@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>空投监控看板</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 顶部状态横幅：离线缓存 / 内置种子 / 拉取失败等提示 -->
+<div id="status-banner" class="status-banner hidden" role="status"></div>
+
+<!-- 移动端顶栏 -->
+<header class="mobile-topbar">
+  <button id="menu-btn" class="icon-btn" aria-label="打开菜单">☰</button>
+  <span class="mobile-title">空投监控看板</span>
+  <button id="mobile-refresh-btn" class="icon-btn" aria-label="刷新数据">⟳</button>
+</header>
+
+<div class="layout">
+  <!-- 左侧栏 -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <h1>空投监控看板</h1>
+        <div class="data-meta">
+          <span id="data-updated">数据更新于 —</span>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="refresh-btn" class="btn btn-small" title="重新拉取托管数据">刷新数据</button>
+        <button id="import-btn" class="btn btn-small btn-ghost" title="导入 JSON 覆盖本地数据">导入 JSON</button>
+      </div>
+    </div>
+
+    <section class="today-section">
+      <h2 class="section-title">今日待做 <span class="muted">(未来 48h)</span></h2>
+      <div id="today-list" class="today-list">
+        <div class="empty-note">加载中…</div>
+      </div>
+    </section>
+
+    <div class="search-wrap">
+      <input id="search-input" type="search" placeholder="搜索项目名…" autocomplete="off">
+    </div>
+
+    <nav id="filter-bar" class="filter-bar" aria-label="状态筛选"></nav>
+
+    <div id="project-list" class="project-list" role="listbox" aria-label="项目列表"></div>
+
+    <div class="sidebar-foot">
+      <button id="sources-btn" class="btn btn-block">信息源</button>
+      <div id="project-count" class="muted small">共 0 个项目</div>
+    </div>
+  </aside>
+
+  <!-- 移动端遮罩 -->
+  <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+  <!-- 右侧详情 -->
+  <main id="main" class="main">
+    <div id="detail" class="detail">
+      <div class="empty-state" id="empty-state">
+        <p class="empty-big">从左侧选择一个项目</p>
+        <p class="muted">或点击「信息源」查看线索来源</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- 导入 JSON 弹窗 -->
+<div id="import-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="import-title">
+  <div class="modal-card">
+    <h2 id="import-title">导入 JSON</h2>
+    <p class="muted small">粘贴 projects.json 或 sources.json 的完整文本，或上传 .json 文件。导入后覆盖本地缓存并立即渲染。</p>
+    <div class="import-tabs">
+      <button id="tab-paste" class="btn btn-small">粘贴文本</button>
+      <button id="tab-file" class="btn btn-small btn-ghost">上传文件</button>
+    </div>
+    <textarea id="import-text" class="import-text" placeholder='{"projects": [...]} 或 {"sources": [...]}'></textarea>
+    <input id="import-file" type="file" accept=".json,application/json" class="hidden">
+    <div id="import-error" class="import-error hidden"></div>
+    <div class="modal-actions">
+      <button id="import-cancel" class="btn btn-ghost">取消</button>
+      <button id="import-confirm" class="btn btn-primary">导入并渲染</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="js/seed-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
