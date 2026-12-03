@@ -1320,16 +1320,24 @@
         {
           "at": "2026-11-30 22:04",
           "text": "推荐链接已拿：globemarkets.xyz/?ref=RKGWQF（码 RKGWQF，每拉一人 +50 分）。"
+        },
+        {
+          "at": "2026-12-01 09:50",
+          "text": "排位滑到 #8,009（55 分未变），页面仍是候补名单态，徽章未显示。"
+        },
+        {
+          "at": "2026-12-03 10:19",
+          "text": "已进 App：弹出首充激活（USDC on Base + 约 $1 ETH 作 gas），Globe 钱包 0x8618238253dC82A5CB2aF3b24B682Af5320577c6；激活页未见徽章。"
         }
       ],
       "name": "Globe",
-      "next_action": "等 ATLAS 徽章确认（12-01 09:30 提醒）；推荐码 RKGWQF，每拉一人 +50 分",
+      "next_action": "已进 App，待决定是否首充激活（USDC on Base + 约 $1 ETH）；徽章仍待在 profile 上确认；推荐码 RKGWQF，每拉一人 +50 分",
       "priority": "medium",
-      "progress_label": "排位 #7,933，55 分 Pilot（再 45 分升 Navigator）；四步全做完",
-      "progress_pct": 80,
+      "progress_label": "排位 #8,009，55 分 Pilot；已进 App，待首充激活，徽章待确认",
+      "progress_pct": 90,
       "risks": [
         "无代币承诺",
-        "徽章显示待 12-01 09:30 确认"
+        "徽章显示待在 profile 上确认（激活页未见）"
       ],
       "spent": "0",
       "status": "waiting",
@@ -1353,11 +1361,21 @@
           "done": true,
           "owner": "user",
           "title": "加 Telegram（+10 分）"
+        },
+        {
+          "done": true,
+          "owner": "user",
+          "title": "进 App：准入已开（12-03）"
+        },
+        {
+          "done": false,
+          "owner": "user",
+          "title": "首充激活：USDC on Base + 约 $1 ETH"
         }
       ],
-      "summary": "Globe 候补名单，Founding Trader 徽章。邮箱已报上（法兰克福路），X 已连（@jayxshawn 已保留为 Globe handle）、已关注 @globemkts、TG 已加，排位 #7,933、55 分 Pilot。推荐码 RKGWQF，每拉一人 +50 分。ATLAS 已于 11-30 上线。",
-      "verdict": "报名全做完、没花钱：邮箱已上名单，X 已连并关注、TG 已加，排位 #7,933、55 分 Pilot。ATLAS 已上线，等徽章确认。无代币承诺，徽章不等于空投。",
-      "wallet": "注册邮箱 jayxsodo@gmail.com"
+      "summary": "Globe 已进 App，Founding Trader 徽章待确认。邮箱已报上（法兰克福路），X 已连（@jayxshawn 已保留为 Globe handle）、已关注 @globemkts、TG 已加，排位 #8,009、55 分 Pilot。推荐码 RKGWQF，每拉一人 +50 分。ATLAS 已于 12-03 07:00 上线；激活需往 Globe 钱包（0x8618238253dC82A5CB2aF3b24B682Af5320577c6）充 USDC on Base + 约 $1 ETH 作 gas。",
+      "verdict": "已进 App、没花钱：准入已开，只剩首充激活（USDC on Base + 约 $1 ETH）。徽章在激活页未见，须在 profile 上确认。无代币承诺，徽章不等于空投。",
+      "wallet": "注册邮箱 jayxsodo@gmail.com；Globe 钱包 0x8618238253dC82A5CB2aF3b24B682Af5320577c6（Base 收 USDC）"
     },
     {
       "category": "空投 · 候补名单",
@@ -2094,8 +2112,127 @@
       "summary": "Base Sepolia pump 式发币台。积分靠链上行为：首发币 100、首买 50、首卖 50、多天交易、换币、自己发的币毕业、被 10 人交易、领手续费、接管投票/提案、拉人。积分只换主网优先权 + Nilly NFT 白名单优先，官方明说不是代币、不承诺空投。",
       "verdict": "免费刷分，已拿 launch +100。JYX3 已有陌生人买入 0.00042 ETH；买卖分截至 23:57 仍 0，待查是结算慢还是自刷/小额不计分。",
       "wallet": "专用 EOA 0x747A…c533（私钥只存本地 key.env）"
+    },
+    {
+      "id": "qms-network",
+      "name": "QMS Network",
+      "category": "测试网 · L1",
+      "chain": "QMS Network Testnet (Chain ID 19480)",
+      "status": "new",
+      "priority": "high",
+      "summary": "L1 Testnet 2，后量子终局性 + 区块奖励，刚上线。faucet.testnet.qms.finance 领测试币（每次 10 个、每天最多 4 次），testnet.qwap.xyz 做 swap + 加流动性，Discord Testnet Streak 截止 2026-12-09。老测试网余额不带过来。Quanta 只给每月前 20 名、奖励未公布，条款明言测试网参与不等于主网分配。",
+      "verdict": "免费测试网，Streak 只剩几天，先领水 + 做一笔 swap / 加池占位。Quanta 只给前 20 名、奖励未公布，别当确认空投刷。",
+      "cost": "0（测试币免费）",
+      "links": {
+        "website": "https://faucet.testnet.qms.finance",
+        "x": "@QMSNetwork",
+        "chat": ""
+      },
+      "progress_pct": 5,
+      "progress_label": "未开始；Testnet 2 刚上线，Streak 截止 2026-12-09",
+      "steps": [
+        {
+          "done": false,
+          "owner": "muse",
+          "title": "领测试币：faucet.testnet.qms.finance，每次 10 个、每天最多 4 次"
+        },
+        {
+          "done": false,
+          "owner": "user",
+          "title": "加网络 Chain ID 19480"
+        },
+        {
+          "done": false,
+          "owner": "user",
+          "title": "testnet.qwap.xyz 做 swap + 加流动性"
+        },
+        {
+          "done": false,
+          "owner": "user",
+          "title": "进 Discord 参加 Testnet Streak（截止 12-09）"
+        }
+      ],
+      "deadlines": [
+        {
+          "at_cst": "2026-12-09",
+          "kind": "deadline",
+          "label": "Testnet Streak 截止"
+        },
+        {
+          "at_cst": "每天最多 4 次",
+          "kind": "daily",
+          "label": "水龙头领取"
+        }
+      ],
+      "wallet": "待核",
+      "spent": "0",
+      "next_action": "领 10 个测试币、加网络 Chain ID 19480、去 qwap 做 swap + 加流动性、进 Discord 报 Streak",
+      "risks": [
+        "无空投确认",
+        "Quanta 只给每月前 20 名、奖励未公布",
+        "测试网参与不等于主网分配"
+      ],
+      "log": [
+        {
+          "at": "2026-12-03",
+          "text": "核实：Testnet 2 上线、Chain ID 19480、水龙头每次 10 个每天最多 4 次、Streak 截止 12-09；来源 @9Xvenom 帖。"
+        }
+      ]
+    },
+    {
+      "id": "global-mpc",
+      "name": "Global MPC",
+      "category": "RWA · 候补名单",
+      "chain": "BNB Chain",
+      "status": "new",
+      "priority": "medium",
+      "summary": "BNB 链矿业 + 大宗商品 RWA 基建。融资 $7.5M 已确认（TheBlock 2026-11-21 通稿），代币未发行、无 TGE、无空投确认。玩法：app.globalmpc.tech 连钱包、加 waitlist、做社交任务、玩 MPC Unity / My Mine。",
+      "verdict": "免费早期占位值得，先加 waitlist；没代币、没空投承诺，别花钱。",
+      "cost": "0",
+      "links": {
+        "website": "https://app.globalmpc.tech",
+        "x": "@MPC_RWA_Global",
+        "chat": ""
+      },
+      "progress_pct": 5,
+      "progress_label": "未开始；waitlist 未加",
+      "steps": [
+        {
+          "done": false,
+          "owner": "user",
+          "title": "app.globalmpc.tech 连钱包（MetaMask / Trust / Binance Wallet）"
+        },
+        {
+          "done": false,
+          "owner": "user",
+          "title": "加 waitlist"
+        },
+        {
+          "done": false,
+          "owner": "user",
+          "title": "做社交任务（如有）"
+        },
+        {
+          "done": false,
+          "owner": "muse",
+          "title": "探索 MPC Unity / My Mine"
+        }
+      ],
+      "deadlines": [],
+      "wallet": "待核",
+      "spent": "0",
+      "next_action": "加 waitlist 占位",
+      "risks": [
+        "无代币、无 TGE、无空投确认"
+      ],
+      "log": [
+        {
+          "at": "2026-12-03",
+          "text": "核实：$7.5M 融资已确认（TheBlock 2026-11-21 通稿）；来源 @9Xvenom 帖。"
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-01T02:07:30+08:00",
+  "updated_at": "2026-12-03T10:20:00+08:00",
   "version": 2
 }
